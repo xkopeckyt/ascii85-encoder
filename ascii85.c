@@ -1,13 +1,12 @@
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdint.h>
 #include <ctype.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 void encodeNumber(uint32_t input)
 {
-    for(int i = 0; i < 5; i++)
-    {
+    for (int i = 0; i < 5; i++) {
         uint8_t output = (input % 85) + 33;
         putchar(output);
         input /= 85;
@@ -20,21 +19,18 @@ int encode(void)
     uint32_t input = 0;
     int byteCounter = 0;
 
-    while((inputChar = getchar()) != EOF)
-    {
+    while ((inputChar = getchar()) != EOF) {
         byteCounter++;
         input <<= 8;
         input |= (uint8_t) inputChar;
 
-        if(byteCounter == 4)
-        {
+        if (byteCounter == 4) {
             encodeNumber(input);
             byteCounter = 0;
         }
     }
 
-    if(byteCounter != 0)
-    {
+    if (byteCounter != 0) {
         input <<= ((4 - byteCounter) * 8);
         encodeNumber(input);
     }
@@ -45,8 +41,7 @@ int encode(void)
 uint64_t integerPow(int number, int exponent)
 {
     uint64_t result = 1;
-    for(int i = 0; i < exponent; i++)
-    {
+    for (int i = 0; i < exponent; i++) {
         result *= number;
     }
     return result;
@@ -54,8 +49,7 @@ uint64_t integerPow(int number, int exponent)
 
 void writeOut(uint32_t decoded)
 {
-    for(int i = 0; i < 4; i++)
-    {
+    for (int i = 0; i < 4; i++) {
         putchar((char) (decoded >> 8 * (3 - i)) & 0xFF);
     }
 }
@@ -66,16 +60,17 @@ int decode(void)
     int32_t inputChar;
     int byteCounter = 0;
 
-    while((inputChar = getchar()) != EOF)
-    {
-        if(isspace(inputChar) != 0) { continue; }
+    while ((inputChar = getchar()) != EOF) {
+        if (isspace(inputChar) != 0) {
+            continue;
+        }
         byteCounter++;
-        if(33 > inputChar || inputChar > 117) { return 1; }
+        if (33 > inputChar || inputChar > 117) {
+            return 1;
+        }
         decoded += (inputChar - 33) * integerPow(85, byteCounter - 1);
-        if(byteCounter == 5)
-        {
-            if(decoded > UINT32_MAX)
-            {
+        if (byteCounter == 5) {
+            if (decoded > UINT32_MAX) {
                 return 1;
             }
 
@@ -84,7 +79,9 @@ int decode(void)
             byteCounter = 0;
         }
     }
-    if(byteCounter != 0) { return 1; }
+    if (byteCounter != 0) {
+        return 1;
+    }
     return 0;
 }
 
